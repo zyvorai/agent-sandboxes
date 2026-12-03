@@ -15,9 +15,9 @@ The downloads in this repository have not been updated to 0.7.0. This entry desc
 ### Verified and not verified
 The app's self-tests pass: 33 suites, 1112 checks, 0 failed. The new app windows were compiled and covered by those tests, but not click-tested on a live desktop. 0.7.0 was not run against a real Linux VM; the tests use an engine stub, and the scheduling tests use a fake launchd host, so a real scheduled firing and real `launchctl` loading are not verified. Still not available: a network allow-list and egress log (needs the vmnet entitlement), extra Linux templates, macOS guest mounting, live output streaming, App Intents.
 
-## Unreleased: 0.3.0 to 0.6.1 (built and notarized, not yet published here)
+## v0.6.1 (covers 0.3.0 to 0.6.1)
 
-The downloadable release on this page is still v0.1.0. These features are in the 0.6.1 build.
+The downloadable release is v0.6.1. These features are in that build.
 
 ### Added
 - Review: per-hunk keep, a `+/-` totals line, a History tab with every run's exit code, duration and scrubbed output, Preview Keep, Rerun, Clone and Pin.

@@ -3,16 +3,16 @@
 ## Requirements
 
 - macOS 27 or later (`LSMinimumSystemVersion` 27.0), **Apple silicon**
-- For macOS guests only: a macOS guest installed once from an IPSW with FluxVM (not verified in 0.1.0)
+- For macOS guests only: a macOS guest installed once from an IPSW with FluxVM (not verified in 0.6.1)
 
 ## Download and verify
 
-1. Download `Agent-Sandboxes-0.1.0.dmg` and `Agent-Sandboxes-0.1.0.dmg.sha256` from the [release page](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.1.0).
+1. Download `Agent-Sandboxes-0.6.1.dmg` and `Agent-Sandboxes-0.6.1.dmg.sha256` from the [release page](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.6.1).
 2. Optional: verify the checksum.
 
    ```
    cd ~/Downloads
-   shasum -a 256 -c Agent-Sandboxes-0.1.0.dmg.sha256
+   shasum -a 256 -c Agent-Sandboxes-0.6.1.dmg.sha256
    ```
 
 3. Open the DMG and drag **AgentSandboxes** to **Applications**.
