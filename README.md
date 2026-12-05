@@ -10,9 +10,9 @@ A native macOS 27 menu-bar app that runs a coding agent in a throwaway VM, shows
 
 <br />
 
-**[Download the 30-day trial](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.1.0)** &nbsp;·&nbsp; [Website](https://zyvorai.github.io/agent-sandboxes/) &nbsp;·&nbsp; [Licence and trial](docs/LICENSING.md)
+**[Download the 30-day trial](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.6.1)** &nbsp;·&nbsp; [Website](https://zyvorai.github.io/agent-sandboxes/) &nbsp;·&nbsp; [Licence and trial](docs/LICENSING.md)
 
-`Agent-Sandboxes-0.1.0.dmg` · macOS 27 or later · Apple silicon · Developer ID signed and notarized
+`Agent-Sandboxes-0.6.1.dmg` · macOS 27 or later · Apple silicon · Developer ID signed and notarized
 
 </div>
 
@@ -22,7 +22,7 @@ A native macOS 27 menu-bar app that runs a coding agent in a throwaway VM, shows
 
 | | |
 | --- | --- |
-| **Get it** | [Agent Sandboxes 0.1.0](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.1.0): `Agent-Sandboxes-0.1.0.dmg` (SHA-256 in the release notes and in `Agent-Sandboxes-0.1.0.dmg.sha256`) |
+| **Get it** | [Agent Sandboxes 0.6.1](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.6.1): `Agent-Sandboxes-0.6.1.dmg` (SHA-256 in the release notes and in `Agent-Sandboxes-0.6.1.dmg.sha256`) |
 | **30-day trial key** | **sales@zyvor.dev** (the app also works without a key) |
 | **Requirements** | macOS 27 or later, Apple silicon |
 | **Notarized** | Developer ID signed and notarized by Apple |
@@ -51,7 +51,7 @@ The VM engine is FluxVM 0.4.21 (Zyvor Production Licence v2.0), bundled. Only th
 
 ## Honest limits
 
-Version 0.1.0 is a first release.
+Version 0.6.1 is an early release.
 
 - Verified: a real Linux guest boot through the whole stage, run, review, keep flow.
 - **Not verified:** macOS guest project mounting, IPSW install and boot. Apple allows at most **two** macOS guests at once; the app refuses a third.
@@ -71,7 +71,7 @@ Version 0.1.0 is a first release.
 | --- | --- |
 | [Website](https://zyvorai.github.io/agent-sandboxes/) | The product page |
 | [Install](docs/INSTALL.md) · [Licence](docs/LICENSING.md) · [FAQ](docs/FAQ.md) | Guides |
-| [Policy and guardrails](docs/POLICY.md) · [Command line and MCP](docs/COMMAND-LINE.md) | Features in the 0.7.0 build (the download above is 0.1.0) |
+| [Policy and guardrails](docs/POLICY.md) · [Command line and MCP](docs/COMMAND-LINE.md) | Includes features of the 0.7.0 build, not published here yet (the download above is 0.6.1) |
 | [Changelog](CHANGELOG.md) · [Security](SECURITY.md) | Release notes, reporting (security@zyvor.dev) |
 
 **The Agent Sandboxes source code is private.** This repository holds the documentation, website and downloads.
