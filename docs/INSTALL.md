@@ -29,4 +29,9 @@ The app works without a key. For a 30-day trial key write to **sales@zyvor.dev**
 
 ## Uninstall
 
-Quit the app, delete `AgentSandboxes.app`, and optionally delete `~/Library/Application Support/Agent Sandboxes/`.
+Quit the app and delete `AgentSandboxes.app`. Deleting the app leaves your data in place. To erase everything, first keep any sandbox changes you still want, then delete:
+
+- `~/Library/Application Support/Agent Sandboxes/` (sandboxes, history and the bundled engine's state)
+- `~/Library/Logs/Agent Sandboxes/`
+- `~/Library/Preferences/dev.zyvor.agent-sandboxes.plist` (settings)
+- the Keychain items `dev.zyvor.agent-sandboxes.secrets` (secrets you saved) and `dev.zyvor.sandbox.licence` (a licence key)
