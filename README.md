@@ -71,7 +71,7 @@ Version 0.6.1 is an early release.
 | --- | --- |
 | [Website](https://zyvorai.github.io/agent-sandboxes/) | The product page |
 | [Install](docs/INSTALL.md) · [Licence](docs/LICENSING.md) · [FAQ](docs/FAQ.md) | Guides |
-| [Policy and guardrails](docs/POLICY.md) · [Command line and MCP](docs/COMMAND-LINE.md) | Includes features of the 0.7.0 build, not published here yet (the download above is 0.6.1) |
+| [Policy and guardrails](docs/POLICY.md) · [Command line and MCP](docs/COMMAND-LINE.md) | Also describes 0.7.0, which is next and unreleased (the published download above is 0.6.1) |
 | [Changelog](CHANGELOG.md) · [Security](SECURITY.md) | Release notes, reporting (security@zyvor.dev) |
 
 **The Agent Sandboxes source code is private.** This repository holds the documentation, website and downloads.
