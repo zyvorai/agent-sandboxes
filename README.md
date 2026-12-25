@@ -1,63 +1,55 @@
 <div align="center">
 
-<img src="social/og.png" width="840" alt="Agent Sandboxes: run an agent in a disposable VM. The review window is shown with sample data." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/social/agent-sandboxes-banner-dark.png">
+  <img src="docs/social/agent-sandboxes-banner-light.png" width="840" alt="Agent Sandboxes: run an agent in a disposable VM. Review the diff, then keep or discard.">
+</picture>
 
-# Agent Sandboxes
+[![Release](https://img.shields.io/github/v/release/zyvorai/agent-sandboxes?label=release&color=0071e3)](https://github.com/zyvorai/agent-sandboxes/releases)
+[![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
-### Run an agent in a disposable VM.
-
-A native macOS 27 menu-bar app that runs a coding agent in a throwaway VM, shows exactly what it changed as a diff, and lets you keep or discard the result.
-
-<br />
-
-**[Download the 30-day trial](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.6.1)** &nbsp;·&nbsp; [Website](https://zyvorai.github.io/agent-sandboxes/) &nbsp;·&nbsp; [Licence and trial](docs/LICENSING.md)
-
-`Agent-Sandboxes-0.6.1.dmg` · macOS 27 or later · Apple silicon · Developer ID signed and notarized
+[Quickstart](#quickstart) &nbsp;·&nbsp; [Website](https://zyvorai.github.io/agent-sandboxes/) &nbsp;·&nbsp; [Documentation](#documentation) &nbsp;·&nbsp; [Licence and trial](docs/LICENSING.md)
 
 </div>
 
----
+A native macOS 27 menu-bar app that runs a coding agent in a throwaway VM, shows exactly what it changed as a diff, and lets you keep or discard the result.
 
-## Download (trial)
-
-| | |
-| --- | --- |
-| **Get it** | [Agent Sandboxes 0.6.1](https://github.com/zyvorai/agent-sandboxes/releases/tag/v0.6.1): `Agent-Sandboxes-0.6.1.dmg` (SHA-256 in the release notes and in `Agent-Sandboxes-0.6.1.dmg.sha256`) |
-| **30-day trial key** | **sales@zyvor.dev** (the app also works without a key) |
-| **Requirements** | macOS 27 or later, Apple silicon |
-| **Notarized** | Developer ID signed and notarized by Apple |
-| **Price** | INR 3,999 per Mac per year incl. 18% GST in India (about US$40 excl. tax outside India). Teams of 5 or more Macs: INR 3,399 per Mac per year (about US$34 excl. tax), minimum 5 Macs (INR 16,995, about US$171), by invoice. Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact sales@zyvor.dev. Buy: [zyvor.dev/buy](https://zyvor.dev/buy#agent-sandboxes) (30-day trial first). |
-
-Open the DMG and drag AgentSandboxes to Applications. See [docs/INSTALL.md](docs/INSTALL.md).
-
-## See it
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ux/review-dark.png">
+  <img src="docs/ux/review-light.png" alt="The review window: changed files and a unified diff (sample data)." width="100%">
+</picture>
 
 *Screenshots are renders of the app's own views with invented sample data, not captures of a live session.*
 
-| Review the diff | A run in progress |
-| --- | --- |
-| <img src="docs/ux/review-dark.png" alt="Review, dark, sample data" width="420" /> | <img src="docs/ux/running-dark.png" alt="Running, dark, sample data" width="420" /> |
-| <img src="docs/ux/review-light.png" alt="Review, light, sample data" width="420" /> | <img src="docs/ux/running-light.png" alt="Running, light, sample data" width="420" /> |
+## Quickstart
 
-## The flow
+1. Download the DMG and its `.sha256` from the [latest release](https://github.com/zyvorai/agent-sandboxes/releases/latest). Developer ID signed and notarized by Apple.
+2. Open the DMG and drag AgentSandboxes to Applications. See [docs/INSTALL.md](docs/INSTALL.md).
 
-1. **Pick a template** (Debian 13, Agent micro, or a macOS guest) and a project folder.
-2. **Stage.** The project is cloned with APFS copy-on-write; the VM mounts the clone, never your project.
-3. **Run.** The agent command runs in the VM. When it ends the VM is deleted.
-4. **Review.** Added, modified and deleted files with a unified diff each.
-5. **Keep or discard.** Keep writes only the files you ticked. Edits you made to the project meanwhile are flagged as conflicts and skipped unless you overwrite.
+You need macOS 27 or later on Apple silicon. The app also works without a key.
 
-The VM engine is FluxVM 0.4.21 (Zyvor Production Licence v2.0), bundled. Only the `com.apple.security.virtualization` entitlement is used.
+## What you get
+
+| Feature | What it does |
+|---|---|
+| **Templates** | Pick Debian 13, Agent micro, or a macOS guest, and a project folder. |
+| **Stage** | The project is cloned with APFS copy-on-write; the VM mounts the clone, never your project. |
+| **Run** | The agent command runs in the VM. When it ends the VM is deleted. |
+| **Review** | Added, modified and deleted files with a unified diff each. |
+| **Keep or discard** | Keep writes only the files you ticked. Edits you made to the project meanwhile are flagged as conflicts and skipped unless you overwrite. |
+| **Policy and command line** | Project policy and guardrails, the `sbx` command and an MCP server. [Policy](docs/POLICY.md) · [Command line](docs/COMMAND-LINE.md) |
+
+The VM engine is FluxVM, bundled. Only the `com.apple.security.virtualization` entitlement is used.
 
 ## Honest limits
 
-Version 0.6.1 is an early release.
+This is an early release.
 
-- Verified: a real Linux guest boot through the whole stage, run, review, keep flow.
+- Verified in 0.6.1: a real Linux guest boot through the whole stage, run, review, keep flow. The 0.7 builds have not been run against a real Linux VM.
 - **Not verified:** macOS guest project mounting, IPSW install and boot. Apple allows at most **two** macOS guests at once; the app refuses a third.
 - No vmnet (bridged/shared) networking and no USB passthrough.
 - Apple silicon only.
-- The UI was not clicked through on a live desktop before release; screenshots are sample-data renders.
+- The windows have not been click-tested on a live desktop before release; screenshots are sample-data renders.
 
 ## Trial and licence
 
@@ -65,14 +57,15 @@ Version 0.6.1 is an early release.
 - **30-day trial key, or a paid licence: sales@zyvor.dev.** Price: INR 3,999 per Mac per year incl. 18% GST in India (about US$40 excl. tax outside India). Teams of 5 or more Macs: INR 3,399 per Mac per year (about US$34 excl. tax), minimum 5 Macs (INR 16,995, about US$171), by invoice.
 - Terms: [Zyvor Production Licence v2.0](LICENSE). See also [NOTICE](NOTICE) and [docs/LICENSING.md](docs/LICENSING.md).
 
+**Payment:** INR 3,999 per Mac per year incl. 18% GST in India (about US$40 excl. tax outside India). Teams of 5 or more Macs: INR 3,399 per Mac per year (about US$34 excl. tax), minimum 5 Macs (INR 16,995, about US$171), by invoice. Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact sales@zyvor.dev. Buy: [zyvor.dev/buy](https://zyvor.dev/buy#agent-sandboxes) (30-day trial first).
+
 ## Documentation
 
-| Doc | Topic |
-| --- | --- |
-| [Website](https://zyvorai.github.io/agent-sandboxes/) | The product page |
-| [Install](docs/INSTALL.md) · [Licence](docs/LICENSING.md) · [FAQ](docs/FAQ.md) | Guides |
-| [Policy and guardrails](docs/POLICY.md) · [Command line and MCP](docs/COMMAND-LINE.md) | Also describes 0.7.0, which is next and unreleased (the published download above is 0.6.1) |
-| [Changelog](CHANGELOG.md) · [Security](SECURITY.md) | Release notes, reporting (security@zyvor.dev) |
+| Topic | Pages |
+|---|---|
+| Start | [Install](docs/INSTALL.md) · [FAQ](docs/FAQ.md) · [Website](https://zyvorai.github.io/agent-sandboxes/) |
+| Use | [Policy and guardrails](docs/POLICY.md) · [Command line and MCP](docs/COMMAND-LINE.md) |
+| Project | [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Licensing](docs/LICENSING.md) |
 
 **The Agent Sandboxes source code is private.** This repository holds the documentation, website and downloads.
 
