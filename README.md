@@ -9,6 +9,8 @@
 
 </div>
 
+<p align="center"><b>Give a coding agent a whole VM, not your laptop.</b></p>
+
 A native macOS 27 menu-bar app that runs a coding agent in a throwaway VM, shows exactly what it changed as a diff, and lets you keep or discard the result.
 
 <picture>
@@ -27,16 +29,69 @@ You need macOS 27 or later on Apple silicon. The app also works without a key.
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Templates** | Pick Debian 13, Agent micro, or a macOS guest, and a project folder. |
-| **Stage** | The project is cloned with APFS copy-on-write; the VM mounts the clone, never your project. |
-| **Run** | The agent command runs in the VM. When it ends the VM is deleted. |
-| **Review** | Added, modified and deleted files with a unified diff each. |
-| **Keep or discard** | Keep writes only the files you ticked. Edits you made to the project meanwhile are flagged as conflicts and skipped unless you overwrite. |
-| **Policy and command line** | Project policy and guardrails, the `sbx` command and an MCP server. [Policy](docs/POLICY.md) · [Command line](docs/COMMAND-LINE.md) |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Templates**
+
+Pick Debian 13, Agent micro, or a macOS guest, and a project folder.
+
+</td>
+<td width="33%" valign="top">
+
+**Stage**
+
+The project is cloned with APFS copy-on-write; the VM mounts the clone, never your project.
+
+</td>
+<td width="33%" valign="top">
+
+**Run**
+
+The agent command runs in the VM. When it ends the VM is deleted.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Review**
+
+Added, modified and deleted files with a unified diff each.
+
+</td>
+<td width="33%" valign="top">
+
+**Keep or discard**
+
+Keep writes only the files you ticked. Edits you made to the project meanwhile are flagged as conflicts and skipped unless you overwrite.
+
+</td>
+<td width="33%" valign="top">
+
+**Policy and command line**
+
+Project policy and guardrails, the `sbx` command and an MCP server. [Policy](docs/POLICY.md) · [Command line](docs/COMMAND-LINE.md)
+
+</td>
+</tr>
+</table>
 
 The VM engine is FluxVM, bundled. Only the `com.apple.security.virtualization` entitlement is used.
+
+## How it works
+
+```mermaid
+flowchart LR
+  P[Your project] -- APFS clone --> C[Staged copy]
+  C -- mounted --> V[[Disposable VM<br/>agent runs here]]
+  V --> D{Review the diff}
+  D -- keep ticked files --> P
+  D -- discard --> X[Nothing changes]
+```
+
+The VM is deleted when the agent command ends.
 
 ## Honest limits
 
