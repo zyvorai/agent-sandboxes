@@ -1,5 +1,7 @@
 # Licence and trial
 
+> **Free, with no order** ([Free Use Addendum](https://github.com/zyvorai/agent-sandboxes/blob/main/FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes for your own internal operations, production included. Where this page says a paid order or licence is needed, it means use beyond these grants.
+
 Agent Sandboxes is a paid app with a 30-day trial. **Licensing is soft: the app never disables a feature.**
 
 ## Without a key
@@ -16,4 +18,4 @@ Price: INR 3,999 per Mac per year incl. 18% GST in India (about US$40 excl. tax 
 
 ## Terms
 
-[Zyvor Production Licence v2.0](../LICENSE): non-production use is permitted; production use requires a paid commercial licence from Zyvor AI Labs Private Limited.
+[Zyvor Production Licence v2.0](../LICENSE): non-production use is permitted; production use beyond 3 nodes (see the [Free Use Addendum](https://github.com/zyvorai/agent-sandboxes/blob/main/FREE-USE-ADDENDUM.md)) requires a paid commercial licence from Zyvor AI Labs Private Limited.
