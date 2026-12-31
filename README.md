@@ -97,7 +97,7 @@ The VM is deleted when the agent command ends.
 
 This is an early release.
 
-- Verified in 0.6.1: a real Linux guest boot through the whole stage, run, review, keep flow. The 0.7 builds have not been run against a real Linux VM.
+- Verified in 0.6.1: a real Linux guest boot through the whole stage, run, review, keep flow. The 0.7.1 download has not been run against a real Linux VM.
 - **Not verified:** macOS guest project mounting, IPSW install and boot. Apple allows at most **two** macOS guests at once; the app refuses a third.
 - No vmnet (bridged/shared) networking and no USB passthrough.
 - Apple silicon only.

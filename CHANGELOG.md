@@ -1,8 +1,16 @@
 # Changelog
 
-## 0.7.0 (built, signed, notarized and stapled; not published here)
+## v0.7.1 - 2026-12-06
 
-The downloads in this repository have not been updated to 0.7.0. This entry describes the 0.7.0 build.
+The downloadable release. It also carries 0.7.0, which was not published separately.
+
+### Fixed
+- An added AWS-style key now raises the risk score to high.
+- Session action titles are no longer truncated.
+- The engine port no longer shows as "7,799".
+- The pull-request sheet's missing-remote hint no longer mentions only a CLI flag.
+
+## 0.7.0 (not published separately; included in 0.7.1)
 
 ### Added
 - Risk report: `sbx risk <id>` (and the MCP tool `sandbox_risk`) scores a session's changes low, medium or high without a model, and the review screen shows a Risk badge. New policy key `maxRisk` makes Keep refuse a change set scoring above it. It is a heuristic, not a safety guarantee. See [docs/POLICY.md](docs/POLICY.md).
@@ -17,7 +25,7 @@ The app's self-tests pass: 33 suites, 1112 checks, 0 failed. The new app windows
 
 ## v0.6.1 (covers 0.3.0 to 0.6.1)
 
-The downloadable release is v0.6.1. These features are in that build.
+These features are in the 0.6.1 build and later.
 
 ### Added
 - Review: per-hunk keep, a `+/-` totals line, a History tab with every run's exit code, duration and scrubbed output, Preview Keep, Rerun, Clone and Pin.
